@@ -379,9 +379,9 @@
 
                             <div class="col-lg-4 col-md-5 col-sm-6 padbot30 foot_about_block">
                                 <h4><b>About</b> Coroz</h4>
-                                <p>Coroz is a creative studio founded by Carlos Orozco, a Colombian artist and designer
-                                    experienced in coding, traditional
-                                    and digital arts, spatial design, 3D modeling & rendering.</p>
+                                <p>Coroz is a creative studio founded by Carlos Orozco, a Colombian artist and designer living in Montréal.
+                                    Get a quote on designing spaces or products, or find solutions involving illustration, coding, traditional
+                                    and digital arts, 3D modeling & rendering.</p>
                                 <ul class="social">
                                     <li><a href="https://www.behance.net/corozarts" target="_blank"><i
                                                 class="fa-brands fa-behance"></i></a></li>
@@ -391,8 +391,9 @@
                                                 class="fa-brands fa-linkedin"></i></a></li>
                                     <li><a href="https://wa.me/17785864452" target="_blank"><i
                                                 class="fa-brands fa-whatsapp"></i></a></li>
-                                    <li><a href="javascript:void(0);" id="map-icon-btn" title="Montreal Location"><i
-                                                class="fa-solid fa-location-dot"></i></a></li>
+                                    <li><a href="javascript:void(0);" id="map-icon-btn"
+                                            aria-label="Open location in Google Maps" title="Montreal Location"><i
+                                                class="fa-solid fa-location-dot" aria-hidden="true"></i></a></li>
                                 </ul>
                             </div>
 
@@ -425,9 +426,6 @@
 
     </div><!-- //pjax-container -->
 
-    <!-- ====================================================
-     MAP OVERLAY MODAL (lives in body, outside everything)
-     ==================================================== -->
     <style>
         #coroz-map-overlay {
             display: none;
@@ -491,8 +489,8 @@
         <div id="coroz-map-card">
             <button id="coroz-map-close" aria-label="Close map">&times;</button>
             <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106430.69934190671!2d-73.68542392287961!3d45.49439881902505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cc910fa9cbdea19%3A0x57f86e154e8da1ed!2s6759%20Bd%20Monk%2C%20Montr%C3%A9al%2C%20QC%20H4E%203J2!5e0!3m2!1sen!2sca!4v1772742001145!5m2!1sen!2sca"
-                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d18833.221798701717!2d-73.59190164767077!3d45.438064542357886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cc9110869aecab1%3A0x8354efc2e5c66eb0!2s143%204e%20Avenue%2C%20LaSalle%2C%20QC%20H8P%202J2!5e0!3m2!1sen!2sca!4v1796039803814!5m2!1sen!2sca"
+                allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
             </iframe>
         </div>
     </div>
@@ -505,7 +503,6 @@
             function openMap() { overlay.classList.add('open'); }
             function closeMap() { overlay.classList.remove('open'); }
 
-            // Delegate so it works after PJAX reloads the contact page content
             document.addEventListener('click', function (e) {
                 var btn = e.target.closest('#map-icon-btn');
                 if (btn) { e.preventDefault(); openMap(); }

@@ -231,7 +231,10 @@ window.initGalleryEngine = function () {
             this.grid.innerHTML = perfectBlock.repeat(5);
 
             const galleryId = this.grid.id.replace('gallery-', '') || 'main';
-            this.grid.querySelectorAll('a').forEach(a => a.setAttribute('data-gallery', galleryId));
+            this.grid.querySelectorAll('a').forEach((a, index) => {
+                const copyIndex = Math.floor(index / this.baseCount);
+                a.setAttribute('data-gallery', `${galleryId}-${copyIndex}`);
+            });
 
             this.boundSize = 0;
             this.initialized = false;
@@ -321,7 +324,10 @@ window.initGalleryEngine = function () {
             this.grid.innerHTML = block + block;
 
             const galleryId = this.grid.id.replace('gallery-', '') || 'main';
-            this.grid.querySelectorAll('a').forEach(a => a.setAttribute('data-gallery', galleryId));
+            this.grid.querySelectorAll('a').forEach((a, index) => {
+                const copyIndex = Math.floor(index / this.baseCount);
+                a.setAttribute('data-gallery', `${galleryId}-${copyIndex}`);
+            });
 
             this.initialized = false;
             this.boundSize = 0;
